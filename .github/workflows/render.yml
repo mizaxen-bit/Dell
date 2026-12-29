@@ -1,0 +1,54 @@
+name: Render video
+
+on:
+  workflow_dispatch:
+    inputs:
+      title:
+        description: 'عنوان ویدیو (برای دو خط، از \n استفاده کنید)'
+        required: false
+        default: 'قلبِ پاره هم\nترمیم می‌شود'
+        type: string
+      subtitle:
+        description: 'زیرنویس پایین قاب'
+        required: false
+        default: 'گاهی شفا، از یک نخِ طلاییِ کوچک شروع می‌شود…'
+        type: string
+
+jobs:
+  render:
+    name: Render DellAavaaSample
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type-check
+        run: npm run check
+
+      - name: Write input props
+        env:
+          TITLE: ${{ inputs.title }}
+          SUBTITLE: ${{ inputs.subtitle }}
+        run: |
+          node -e "const fs=require('fs');const title=(process.env.TITLE||'').replace(/\\\\n/g,'\n');fs.writeFileSync('input-props.json',JSON.stringify({title,subtitle:process.env.SUBTITLE||''}))"
+
+      - name: Render MP4
+        run: npx remotion render src/index.ts DellAavaaSample out/dell-aavaa-sample.mp4 --props="./input-props.json"
+
+      - name: Upload rendered video
+        uses: actions/upload-artifact@v4
+        with:
+          name: dell-aavaa-sample
+          path: out/dell-aavaa-sample.mp4
+          if-no-files-found: error
+          retention-days: 14
