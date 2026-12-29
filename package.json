@@ -1,0 +1,25 @@
+{
+  "dependencies": {
+    "@fontsource/vazirmatn": "^5.2.5",
+    "@remotion/cli": "4.0.552",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.552"
+  },
+  "description": "Remotion motion-graphics templates for رسانه دل‌آوا (dell_aavaa)",
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1",
+    "typescript": "5.7.2"
+  },
+  "name": "dell-aavaa-motion",
+  "private": true,
+  "scripts": {
+    "check": "tsc --noEmit",
+    "compositions": "remotion compositions src/index.ts",
+    "render": "remotion render src/index.ts DellAavaaSample out/dell-aavaa-sample.mp4",
+    "still": "remotion still src/index.ts DellAavaaSample out/dell-aavaa-sample.png --frame=150",
+    "studio": "remotion studio src/index.ts"
+  },
+  "version": "1.0.0"
+}
