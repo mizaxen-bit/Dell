@@ -1,5 +1,9 @@
 # دل‌آوا موشن — Dell Aavaa Motion
 
+[![🎬 اجرای رندر ویدیو](https://img.shields.io/badge/%F0%9F%8E%AC-%D8%A7%D8%AC%D8%B1%D8%A7%DB%8C%20%D8%B1%D9%86%D8%AF%D8%B1%20%D9%88%DB%8C%D8%AF%DB%8C%D9%88-2ea44f?style=for-the-badge)](https://github.com/mizaxen-bit/Dell/actions/workflows/render.yml)
+
+روی دکمه سبز بالا بزنید، بعد **Run workflow** را بزنید تا ویدیو رندر شود.
+
 قالب موشن‌گرافی عمودی **رسانه دل‌آوا** (`dell_aavaa`) با [Remotion](https://www.remotion.dev):
 ترکیب 1080×1920، ‏30fps، حدود ۶ ثانیه؛ دیورامای کاغذی لایه‌لایه، قلب پارچه‌ای پاره و نخ طلاییِ ترمیم،
 زیرنویس فارسی سفید در یک‌سوم پایینی قاب روی نوار تیره نیمه‌شفاف و خط طلایی باریک.
